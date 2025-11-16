@@ -9,20 +9,19 @@ Users can create pastel gradients, solid backgrounds, animated wallpapers, compa
 ## 📸 Screenshots
 
 ### 🏠 Main Interface
-![Main Interface](assets/screenshots/MainInterface.png)
+![Main Interface](asset/screenshort/MainInterface.png)
 
 ---
 
 ### 🖼 Image Comparison Tool
-![Image Comparison](assets/screenshots/ImageComparison.png)
+![Image Comparison](asset/screenshort/ImageComparison.png)
 
 ---
 
 ### 🎨 Gradient Background Generator
-![Gradient Background](assets/screenshots/GradientBackground.png)
+![Gradient Background](asset/screenshort/GradientBackground.png)
 
 ---
-
 ## ✨ Features
 
 ### 🌈 Gradient Background Generator
