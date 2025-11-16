@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>VibeCanvas — Pastel Background Studio</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+        <h1>VibeCanvas</h1>
+        <p class="muted">Pastel Background Studio</p>
+
+        <!-- Background Mode -->
+        <div class="section">
+            <label>Background Mode</label>
+            <select id="bgMode">
+                <option value="gradient">Gradient</option>
+                <option value="solid">Solid Color</option>
+                <option value="image">Image</option>
+            </select>
+        </div>
+
+        <!-- Gradient Controls -->
+        <div class="section" id="gradientControls">
+            <label>Color 1</label>
+            <input type="color" id="color1" value="#ffd1dc" />
+
+            <label>Color 2</label>
+            <input type="color" id="color2" value="#bfe9ff" />
+
+            <label>Angle</label>
+            <input type="range" id="angle" min="0" max="360" value="135" />
+
+            <div class="row gap">
+                <button id="applyGradient">Apply</button>
+                <button id="randomGradient">Random</button>
+            </div>
+        </div>
+
+        <!-- Solid Controls -->
+        <div class="section" id="solidControls" style="display:none;">
+            <label>Pick Color</label>
+            <input type="color" id="solidColor" value="#f7e7ff" />
+            <button id="applySolid">Apply</button>
+        </div>
+
+        <!-- Image Controls -->
+        <div class="section" id="imageControls" style="display:none;">
+            <label>Upload Base Image (Left)</label>
+            <input type="file" id="uploadBase" accept="image/*" />
+
+            <label>Upload Overlay Image (Right)</label>
+            <input type="file" id="uploadOverlay" accept="image/*" />
+
+            <button id="clearImages">Clear</button>
+        </div>
+
+        <!-- Animated Gradient -->
+        <div class="section">
+            <label>Animated Gradient</label>
+            <div class="row gap">
+                <button id="toggleAnimation">Start Animation</button>
+                <button id="downloadBg">Download PNG</button>
+            </div>
+            <p class="muted small">Animation makes your gradient move smoothly.</p>
+        </div>
+
+        <!-- Favourites -->
+        <div class="section">
+            <label>Favourites</label>
+            <div class="row gap">
+                <button id="saveFav">Save Current</button>
+                <button id="clearFavs">Clear All</button>
+            </div>
+            <ul id="favList" class="fav-list"></ul>
+        </div>
+
+        <footer class="muted small">Made with ♥ — Pastel UI</footer>
+    </aside>
+
+
+    <!-- ============ MAIN AREA ============ -->
+    <main class="main">
+
+        <!-- Top Controls -->
+        <div class="controls-top">
+            <div class="left">
+                <label class="mini">Auto-change interval</label>
+                <select id="autoInterval">
+                    <option value="off">Off</option>
+                    <option value="5">5s</option>
+                    <option value="10">10s</option>
+                    <option value="30">30s</option>
+                </select>
+            </div>
+
+            <div class="right">
+                <label class="mini">Sound</label>
+                <input type="checkbox" id="soundToggle" checked />
+            </div>
+        </div>
+
+        <!-- Background Canvas -->
+        <div class="bg-canvas">
+            <div class="bg-canvas-inner" id="bgInner"></div>
+        </div>
+
+        <!-- Workspace -->
+        <section class="workspace">
+
+            <!-- Image Compare Box -->
+            <div class="img-box" id="imgBox">
+
+                <!-- Base image (default empty) -->
+                <img id="baseImg" src="" alt="Base">
+
+                <!-- Overlay image (default empty) -->
+                <div class="img-wrap" id="imgWrap">
+                    <img id="overlayImg" src="" alt="Overlay">
+                </div>
+
+                <!-- Slider Line -->
+                <span id="line">
+                    <svg viewBox="0 0 24 24" class="arrow" width="36" height="36">
+                        <path d="M8 5 L16 12 L8 19"
+                              stroke="white" stroke-width="2.2"
+                              fill="none"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </section>
+
+        <p class="help muted small">
+            Drag the line to compare images. Upload your own images using the sidebar.
+        </p>
+
+    </main>
+
+    <audio id="clickTone"></audio>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
